@@ -6,7 +6,9 @@ import { pathToFileURL } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { buildAddon, sha256 } from './build.mjs';
 
-const base = 'https://ocean-signal.example.test/releases/1.0.0/';
+const deployed = process.argv[3];
+const base = deployed ?? 'https://ocean-signal.example.test/releases/1.0.0/';
+if (!base.endsWith('/')) throw new Error('The release directory URL must end with /');
 const core = pathToFileURL(resolve(process.argv[2] ?? '../flight3d') + '/');
 const fromCore = path => import(new URL(path, core));
 
@@ -66,8 +68,14 @@ try {
     const file = String(url).slice(base.length);
     assert.ok(release.has(file), `Missing release file ${file}`);
     fetched.push(file);
-    return new Response(release.get(file));
+    if (!deployed) return new Response(release.get(file));
+    const response = await fetch(url, { credentials: 'omit', redirect: 'error' });
+    assert.equal(response.ok, true, `Published resource ${file} returned HTTP ${response.status}`);
+    assert.equal(response.headers.get('access-control-allow-origin'), '*');
+    assert.equal(sha256(await response.clone().arrayBuffer()), sha256(release.get(file)), file);
+    return response;
   };
+  if (deployed) await fetchImpl(`${base}catalog.json`);
   const share = buildAddonProfileUrl(catalog, [manifest.id], { coreVersion });
   const resolved = await resolveSharedAddonPack(share, { coreVersion, fetchImpl });
   assert.equal(resolved.scenario.packId, manifest.id);
@@ -143,7 +151,7 @@ try {
     await advance(45, -2200);
     assert.equal(sim.addonScenarioRunner.status, 'completed');
 
-    assert.deepEqual([...new Set(fetched)].sort(), ['addon.json', 'encounter.mjs', 'survey-buoy.glb']);
+    assert.deepEqual([...new Set(fetched)].sort(), deployed ? ['addon.json', 'catalog.json', 'encounter.mjs', 'survey-buoy.glb'] : ['addon.json', 'encounter.mjs', 'survey-buoy.glb']);
     console.log('PASS: manifest, catalog and pins, QuickJS trigger, GLB motion, visual/audio cues, objective and despawn.');
   } finally {
     driver.stop();

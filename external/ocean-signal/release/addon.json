@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "ocean-lab/scenario/ocean-signal",
+  "publisher": "ocean-lab",
+  "version": "1.0.0",
+  "coreRange": {
+    "min": "1.3.0",
+    "maxExclusive": "2.0.0"
+  },
+  "dependencies": [],
+  "license": "MIT",
+  "attribution": "Ocean Signal add-on",
+  "scenario": {
+    "id": "ocean-signal",
+    "title": "Ocean Signal",
+    "kind": "tour",
+    "description": "Watch an offshore survey buoy surface, transmit, and sink.",
+    "briefing": "Maintain your northbound heading at roughly 450 ft and look just right of the flight path.",
+    "start": {
+      "frame": "wgs84",
+      "latitude": 33.48,
+      "longitude": 125.98,
+      "altitudeM": 135,
+      "headingDeg": 0,
+      "speedKnots": 92
+    },
+    "objectives": [
+      {
+        "id": "survey",
+        "type": "survive",
+        "durationSec": 60
+      }
+    ],
+    "events": [],
+    "requiredAddons": [],
+    "scripts": [
+      {
+        "id": "ocean-signal",
+        "kind": "scenario-script",
+        "abiVersion": 1,
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-addons/ocean-signal-1.0.0/external/ocean-signal/release/encounter.mjs",
+        "sha256": "bff8429f749fef2495f4380a8bbb883fc0340eb52c1593d3ee999f3fe255cf5d",
+        "capabilities": [
+          "world.clock",
+          "world.player",
+          "flightUi.panel.set",
+          "entities.spawn",
+          "entities.setPose",
+          "entities.despawn",
+          "fx.emit",
+          "audio.playSound"
+        ],
+        "entityAssets": [
+          {
+            "id": "survey-buoy",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-addons/ocean-signal-1.0.0/external/ocean-signal/release/survey-buoy.glb",
+            "sha256": "8fa113f0d929a403b9c2167aa4a381763d803afebe7b258c8aeba2600dbdebb2"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "addons": [
+    {
+      "id": "ocean-lab/scenario/ocean-signal",
+      "version": "1.0.0",
+      "title": "Ocean Signal",
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-addons/ocean-signal-1.0.0/external/ocean-signal/release/addon.json",
+      "sha256": "fdb4ece287840c8be4c4642270dd31f7735a66ffb6584ce10f02c6ef18544d00"
+    }
+  ]
+}

@@ -5,7 +5,15 @@ surfaces just right of the flight path, sends a flash and a chime, and then
 returns below the water. The package owns the scenario, the QuickJS script, and
 the original low-poly GLB. It has no add-on dependencies.
 
-## Build and install
+## Install the published add-on
+
+Use this catalog URL in Flight3d's Add-on Manager:
+
+```text
+https://raw.githubusercontent.com/stlim0727/flight3d-addons/ocean-signal-1.0.0/external/ocean-signal/release/catalog.json
+```
+
+## Build and install a custom release
 
 Use Node.js 22 or newer. No npm install is required to build the pack.
 
@@ -37,6 +45,7 @@ the build that introduced those capabilities.
 
 ```sh
 node verify.mjs /path/to/flight3d
+# Optionally pass the published HTTPS release directory as a second argument.
 ```
 
 Install dependencies in the Flight3d checkout before running the verifier. It
