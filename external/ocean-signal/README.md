@@ -13,6 +13,14 @@ Use this catalog URL in Flight3d's Add-on Manager:
 https://raw.githubusercontent.com/stlim0727/flight3d-addons/ocean-signal-1.0.0/external/ocean-signal/release/catalog.json
 ```
 
+After adding Ocean Signal, return to the **Base** lobby. Open **Choose
+location** (장소 선택) and scroll below the map to **Default bookmarks**
+(기본 북마크). Select **Ocean Signal**, click **Confirm location** (선택 완료),
+then **Start flight** (비행 시작). This location is listed in the bookmarks
+section. The map's search field and the flight-start presets do not list it.
+If Pacific War or another exclusive pack is active, switch back to Base
+before choosing the location.
+
 ## Build and install a custom release
 
 Use Node.js 22 or newer. No npm install is required to build the pack.
@@ -27,8 +35,7 @@ cross-origin reads from Flight3d and serve the final URLs directly. Use an
 immutable directory or exact commit to keep pins stable.
 
 In Flight3d, open the lobby's **Options → Add-on Manager**, enter the published
-`catalog.json` URL, and select **Ocean Signal**. Open Ocean Signal from the
-add-on scenario list. Hold the northbound heading and altitude and look just
+`catalog.json` URL, and select **Ocean Signal**. Use **Choose location → Default bookmarks → Ocean Signal** as above. Hold the northbound heading and altitude and look just
 right of the flight path. Unmute simulator audio if desired.
 
 Use a Flight3d build containing PRs #1255 and #1256. The add-on manifest declares
