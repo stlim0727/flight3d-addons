@@ -72,7 +72,7 @@ try {
     const response = await fetch(url, { credentials: 'omit', redirect: 'error' });
     assert.equal(response.ok, true, `Published resource ${file} returned HTTP ${response.status}`);
     assert.equal(response.headers.get('access-control-allow-origin'), '*');
-    assert.equal(sha256(await response.clone().arrayBuffer()), sha256(release.get(file)), file);
+    assert.equal(sha256(new Uint8Array(await response.clone().arrayBuffer())), sha256(release.get(file)), file);
     return response;
   };
   if (deployed) await fetchImpl(`${base}catalog.json`);
