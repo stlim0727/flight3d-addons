@@ -38,7 +38,13 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install Flight3d contract dependencies
+        run: npm ci --prefix .flight3d
+
       - name: Build official catalog
+        env:
+          # GLTFLoader reads self.URL when parsing GLBs with embedded textures.
+          NODE_OPTIONS: "--import data:text/javascript,globalThis.self=globalThis"
         run: |
           node source/scripts/build-catalog.mjs \
             --addons-dir source/addons \
