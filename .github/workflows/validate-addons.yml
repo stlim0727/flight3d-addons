@@ -51,6 +51,21 @@ jobs:
             --head-sha "${{ github.event.pull_request.head.sha || github.sha }}" \
             --preview-base-url "https://stlim0727.github.io/flight3d-addons/previews" \
             --out-dir preview-bundle
+      - name: Verify catalog.json matches the addon manifests
+        env:
+          # GLTFLoader reads self.URL when parsing GLBs with embedded textures.
+          NODE_OPTIONS: "--import data:text/javascript,globalThis.self=globalThis"
+        run: |
+          node .base/scripts/build-catalog.mjs \
+            --addons-dir pr-head/addons \
+            --flight3d-dir .flight3d \
+            --base-url "https://stlim0727.github.io/flight3d-addons" \
+            --out-dir catalog-check
+          if ! diff -u pr-head/catalog.json catalog-check/catalog.json; then
+            echo "::error::catalog.json is stale: rebuild it, otherwise consumers of raw.githubusercontent.com/<owner>/<repo>/main/catalog.json fail with 'checksum mismatch'."
+            exit 1
+          fi
+
       - name: Upload verified PR preview artifact
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
