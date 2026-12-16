@@ -51,6 +51,23 @@ jobs:
             --flight3d-dir .flight3d \
             --base-url "https://stlim0727.github.io/flight3d-addons" \
             --out-dir .catalog-dist
+      - name: Commit the rebuilt catalog back to main
+        # `catalog.json` on main is served through raw.githubusercontent.com and
+        # is what `owner/repo` shorthand consumers read. Leaving it stale pins
+        # manifest hashes that no longer match, so addon loading fails with
+        # "checksum mismatch for <id>@<version>". Re-sync it on every publish.
+        working-directory: source
+        run: |
+          cp ../.catalog-dist/catalog.json catalog.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          if git diff --cached --quiet; then
+            echo "Committed catalog already current"
+            exit 0
+          fi
+          git commit -m "chore(catalog): sync committed catalog with addon manifests"
+          git push origin HEAD:main
 
       - name: Sync catalog and addons to gh-pages
         run: |
