@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "prNumber": 17,
+  "headSha": "ff0c446d0933b3be0644d945758784b119617dd4",
+  "ciPassed": false,
+  "checkName": "validate-addons",
+  "updatedAt": "2026-12-17T16:43:33.868Z",
+  "catalog": {
+    "schemaVersion": 1,
+    "addons": []
+  }
+}
