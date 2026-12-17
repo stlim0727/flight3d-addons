@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "prNumber": 18,
-  "headSha": "3a5116401e3b4bfc353e45f1a078ddeaf39a3be4",
+  "headSha": "ce3db35142529da96250ab4d6bc26bc81a202c85",
   "ciPassed": true,
   "checkName": "validate-addons",
-  "generatedAt": "2026-12-17T16:57:28.584Z",
+  "generatedAt": "2026-12-17T17:00:14.861Z",
   "catalog": {
     "schemaVersion": 1,
     "addons": [
@@ -51,7 +51,7 @@
         "publisher": "stlim0727",
         "compatible": true,
         "url": "https://stlim0727.github.io/flight3d-addons/previews/pr-18/stlim0727/aircraft/concorde/addon.json",
-        "sha256": "cb3b161f345b22744c3a7323698d2c6c4f1ad05ab90d37cc20e7acd564048738"
+        "sha256": "f29970d6b324f8d0ae9ca8531c566daefb2b9972c116add52f81e0b38e83a939"
       }
     ]
   }
