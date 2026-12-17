@@ -325,7 +325,7 @@
     },
     "model": {
       "url": "https://stlim0727.github.io/flight3d-addons/addons/stlim0727/aircraft/concorde/concorde.glb",
-      "sha256": "f0454d1eab7250ad9c494c6cb2a374ed023e768aa50ec1646d0e07c706a9e4b8"
+      "sha256": "e7cb8b02af306937f6cd788ac6b33ffd0b5fa1f63b4413ec32df0387d7e7e26e"
     },
     "controlBindings": {
       "gear": "nosegear_node",
@@ -351,7 +351,7 @@
           "axis": "x",
           "input": "gearState",
           "rangeDeg": [
-            -85,
+            -100,
             0
           ],
           "smoothingSec": 8
@@ -361,7 +361,27 @@
           "axis": "x",
           "input": "gearState",
           "rangeDeg": [
-            -85,
+            -100,
+            0
+          ],
+          "smoothingSec": 8
+        },
+        "gearDoorLeft": {
+          "node": "braceL_node",
+          "axis": "x",
+          "input": "gearState",
+          "rangeDeg": [
+            -32,
+            0
+          ],
+          "smoothingSec": 8
+        },
+        "gearDoorRight": {
+          "node": "braceR_node",
+          "axis": "x",
+          "input": "gearState",
+          "rangeDeg": [
+            -32,
             0
           ],
           "smoothingSec": 8
@@ -383,7 +403,7 @@
   "assets": [
     {
       "url": "https://stlim0727.github.io/flight3d-addons/addons/stlim0727/aircraft/concorde/concorde.glb",
-      "sha256": "f0454d1eab7250ad9c494c6cb2a374ed023e768aa50ec1646d0e07c706a9e4b8"
+      "sha256": "e7cb8b02af306937f6cd788ac6b33ffd0b5fa1f63b4413ec32df0387d7e7e26e"
     }
   ]
 }
