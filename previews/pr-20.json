@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "prNumber": 20,
+  "headSha": "475082593f5ae1cf8e34a80c4f2a1e795294d992",
+  "ciPassed": true,
+  "checkName": "validate-addons",
+  "generatedAt": "2026-12-25T05:17:04.496Z",
+  "catalog": {
+    "schemaVersion": 1,
+    "addons": [
+      {
+        "id": "demo/aircraft/korean-airliners-skin",
+        "version": "1.0.0",
+        "title": "Korean Airliners Skin by demo",
+        "publisher": "demo",
+        "compatible": true,
+        "url": "https://stlim0727.github.io/flight3d-addons/previews/pr-20/demo/aircraft/korean-airliners-skin/addon.json",
+        "sha256": "c7811d52835a5b8a04c8e1fa9130ba6ceca7706a9fb8474da80e681a8ab41238"
+      },
+      {
+        "id": "demo/region/kos-gulf-pack",
+        "version": "1.0.0",
+        "title": "Flight3d addon POC",
+        "publisher": "demo",
+        "compatible": true,
+        "url": "https://stlim0727.github.io/flight3d-addons/previews/pr-20/demo/region/kos-gulf-pack/addon.json",
+        "sha256": "5ce151f8be701fd582f1219b402237b14317761961395bd3009938c7bcd14ff3"
+      },
+      {
+        "id": "med/region/santorini",
+        "version": "1.0.0",
+        "title": "Santorini volunteer mapping team",
+        "publisher": "med",
+        "compatible": true,
+        "url": "https://stlim0727.github.io/flight3d-addons/previews/pr-20/med/region/santorini/addon.json",
+        "sha256": "c94f13595b430e17306f44908fee521c06d4b4ccf04036b2f5a3adab29a1908f"
+      },
+      {
+        "id": "stlim/scenario/jeju-coast-tour",
+        "version": "1.0.0",
+        "title": "제주 해안 투어 by stlim",
+        "publisher": "stlim",
+        "compatible": true,
+        "url": "https://stlim0727.github.io/flight3d-addons/previews/pr-20/stlim/scenario/jeju-coast-tour/addon.json",
+        "sha256": "e4b51693eb75a965585f17b4ebabb120d0f422369830cda5d30e7558e60ddd25"
+      },
+      {
+        "id": "stlim0727/aircraft/concorde",
+        "version": "1.0.0",
+        "title": "Concorde",
+        "publisher": "stlim0727",
+        "compatible": true,
+        "url": "https://stlim0727.github.io/flight3d-addons/previews/pr-20/stlim0727/aircraft/concorde/addon.json",
+        "sha256": "f441131e993fdb665c54c9b63a54b0f16a55b333b61f5854d6b1c62717d4b333"
+      }
+    ]
+  }
+}
